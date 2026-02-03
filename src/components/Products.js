@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { productAPI } from '../services/api';
-import { FiArrowLeft, FiPlus, FiX } from 'react-icons/fi';
+import { FiArrowLeft, FiPlus, FiX, FiSearch } from 'react-icons/fi';
 import './Products.css';
 
 const Products = () => {
@@ -10,6 +10,7 @@ const Products = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showForm, setShowForm] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     unitPrice: '',
@@ -65,6 +66,20 @@ const Products = () => {
     return <div className="loading">Loading products...</div>;
   }
 
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filteredProducts = normalizedQuery
+    ? products.filter((product) => {
+        const name = product.name?.toLowerCase() || '';
+        const supplier = product.supplier?.name?.toLowerCase() || '';
+        const category = product.category?.name?.toLowerCase() || '';
+        const supplierId = product.supplier?.id?.toString() || '';
+        const categoryId = product.category?.id?.toString() || '';
+        return [name, supplier, category, supplierId, categoryId].some((value) =>
+          value.includes(normalizedQuery)
+        );
+      })
+    : products;
+
   return (
     <div className="products-container">
       <div className="products-header">
@@ -74,9 +89,21 @@ const Products = () => {
           </button>
           <h2>Products</h2>
         </div>
-        <button onClick={() => setShowForm(!showForm)} className="btn-primary">
-          {showForm ? <><FiX className="btn-icon" /> Cancel</> : <><FiPlus className="btn-icon" /> Add Product</>}
-        </button>
+        <div className="products-actions">
+          <div className="products-search">
+            <FiSearch className="search-icon" />
+            <input
+              type="text"
+              placeholder="Search products"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search products"
+            />
+          </div>
+          <button onClick={() => setShowForm(!showForm)} className="btn-primary">
+            {showForm ? <><FiX className="btn-icon" /> Cancel</> : <><FiPlus className="btn-icon" /> Add Product</>}
+          </button>
+        </div>
       </div>
 
       {error && <div className="error-message">{error}</div>}
@@ -132,10 +159,12 @@ const Products = () => {
       )}
 
       <div className="products-grid">
-        {products.length === 0 ? (
-          <div className="empty-state">No products found</div>
+        {filteredProducts.length === 0 ? (
+          <div className="empty-state">
+            {products.length === 0 ? 'No products found' : 'No products match your search'}
+          </div>
         ) : (
-          products.map((product) => (
+          filteredProducts.map((product) => (
             <div key={product.id} className="product-card">
               <h3>{product.name}</h3>
               <p className="product-price">${product.unitPrice?.toFixed(2)}</p>

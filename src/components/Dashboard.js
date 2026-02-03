@@ -8,7 +8,6 @@ import {
   FiTruck, 
   FiSettings, 
   FiMessageCircle,
-  FiSearch,
   FiUser,
   FiLogOut
 } from 'react-icons/fi';
@@ -106,15 +105,9 @@ const Dashboard = () => {
       {/* Main Content */}
       <main className="main-content">
         <header className="main-header">
-          <div className="header-left">
-            <div className="search-bar">
-              <FiSearch className="search-icon" />
-              <input type="text" placeholder="Search orders" />
-            </div>
-          </div>
           <div className="header-right">
             <span className="user-name">Welcome, {user?.username}</span>
-            <button onClick={handleLogout} className="btn-logout">
+            <button onClick={handleLogout} className="btn-logout-inline" aria-label="Logout">
               <FiLogOut className="logout-icon" />
               Logout
             </button>
