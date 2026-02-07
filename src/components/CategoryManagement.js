@@ -73,7 +73,7 @@ const CategoryManagement = () => {
     <div className="category-management">
       <div className="management-header">
         <h2>Category Management</h2>
-        <button onClick={() => setShowForm(true)} className="btn-primary">
+        <button onClick={() => setShowForm(true)} className="btn btn-primary">
           Add New Category
         </button>
       </div>
@@ -95,7 +95,7 @@ const CategoryManagement = () => {
                 />
               </div>
               <div className="form-actions">
-                <button type="submit" className="btn-primary">
+                <button type="submit" className="btn btn-primary">
                   {editingCategory ? 'Update' : 'Create'}
                 </button>
                 <button
@@ -105,7 +105,7 @@ const CategoryManagement = () => {
                     setEditingCategory(null);
                     setFormData({ name: '' });
                   }}
-                  className="btn-secondary"
+                  className="btn btn-secondary"
                 >
                   Cancel
                 </button>
@@ -116,7 +116,7 @@ const CategoryManagement = () => {
       )}
 
       <div className="table-container">
-        <table className="data-table">
+        <table className="data-table table table-sm">
           <thead>
             <tr>
               <th>ID</th>
@@ -139,13 +139,13 @@ const CategoryManagement = () => {
                   <td>
                     <button
                       onClick={() => handleEdit(category)}
-                      className="btn-edit"
+                      className="btn btn-edit"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(category.id)}
-                      className="btn-delete"
+                      className="btn btn-delete"
                     >
                       Delete
                     </button>

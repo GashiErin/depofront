@@ -98,7 +98,7 @@ const OrderManagement = () => {
     <div className="order-management">
       <div className="management-header">
         <h2>Order Management</h2>
-        <button onClick={() => setShowForm(true)} className="btn-primary">
+        <button onClick={() => setShowForm(true)} className="btn btn-primary">
           Create New Order
         </button>
       </div>
@@ -162,7 +162,7 @@ const OrderManagement = () => {
                       <button
                         type="button"
                         onClick={() => handleRemoveItem(index)}
-                        className="btn-remove"
+                        className="btn btn-remove"
                       >
                         Remove
                       </button>
@@ -172,14 +172,14 @@ const OrderManagement = () => {
                 <button
                   type="button"
                   onClick={handleAddItem}
-                  className="btn-add-item"
+                  className="btn btn-add-item"
                 >
                   Add Item
                 </button>
               </div>
 
               <div className="form-actions">
-                <button type="submit" className="btn-primary">
+                <button type="submit" className="btn btn-primary">
                   Create Order
                 </button>
                 <button
@@ -191,7 +191,7 @@ const OrderManagement = () => {
                       items: [{ productId: '', quantity: '', price: '' }],
                     });
                   }}
-                  className="btn-secondary"
+                  className="btn btn-secondary"
                 >
                   Cancel
                 </button>
@@ -202,7 +202,7 @@ const OrderManagement = () => {
       )}
 
       <div className="table-container">
-        <table className="data-table">
+        <table className="data-table table table-sm">
           <thead>
             <tr>
               <th>ID</th>
@@ -238,7 +238,7 @@ const OrderManagement = () => {
                     {order.status === 'CREATED' && (
                       <button
                         onClick={() => handleReceive(order.id)}
-                        className="btn-receive"
+                        className="btn btn-receive"
                       >
                         Mark Received
                       </button>

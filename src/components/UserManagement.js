@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import $ from 'jquery';
+import 'datatables.net-dt';
+import 'datatables.net-dt/css/dataTables.dataTables.css';
 import { userAPI } from '../services/api';
 import './UserManagement.css';
 
@@ -10,10 +13,36 @@ const UserManagement = () => {
   const [showRoleForm, setShowRoleForm] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const [roleName, setRoleName] = useState('ADMIN');
+  const tableRef = useRef(null);
 
   useEffect(() => {
     loadUsers();
   }, []);
+
+  useEffect(() => {
+    if (!tableRef.current) {
+      return;
+    }
+
+    if ($.fn.dataTable.isDataTable(tableRef.current)) {
+      $(tableRef.current).DataTable().destroy();
+    }
+
+    $(tableRef.current).DataTable({
+      pageLength: 10,
+      lengthMenu: [5, 10, 25, 50],
+      order: [[0, 'asc']],
+      columnDefs: [
+        { orderable: false, targets: [6] }
+      ]
+    });
+
+    return () => {
+      if ($.fn.dataTable.isDataTable(tableRef.current)) {
+        $(tableRef.current).DataTable().destroy();
+      }
+    };
+  }, [users]);
 
   const loadUsers = async () => {
     try {
@@ -91,7 +120,7 @@ const UserManagement = () => {
             <div className="form-actions">
               <button
                 onClick={() => handleAssignRole(selectedUser.id, roleName)}
-                className="btn-primary"
+                className="btn btn-primary"
               >
                 Assign Role
               </button>
@@ -100,7 +129,7 @@ const UserManagement = () => {
                   setShowRoleForm(false);
                   setSelectedUser(null);
                 }}
-                className="btn-secondary"
+                className="btn btn-secondary"
               >
                 Cancel
               </button>
@@ -116,7 +145,7 @@ const UserManagement = () => {
       </div>
 
       <div className="table-container">
-        <table className="data-table">
+        <table className="data-table display table table-sm" ref={tableRef}>
           <thead>
             <tr>
               <th>ID</th>
@@ -172,7 +201,7 @@ const UserManagement = () => {
                         setSelectedUser(user);
                         setShowRoleForm(true);
                       }}
-                      className="btn-assign"
+                      className="btn btn-assign"
                     >
                       Assign Role
                     </button>
@@ -182,7 +211,7 @@ const UserManagement = () => {
                           <button
                             key={index}
                             onClick={() => handleRemoveRole(user.id, role)}
-                            className="btn-remove-role"
+                            className="btn btn-remove-role"
                             title={`Remove ${role} role`}
                           >
                             Remove {role}

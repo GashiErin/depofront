@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { productAPI } from '../services/api';
+import { productAPI, authAPI } from '../services/api';
 import { FiArrowLeft, FiPlus, FiX, FiSearch } from 'react-icons/fi';
 import './Products.css';
 
@@ -10,6 +10,8 @@ const Products = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showForm, setShowForm] = useState(false);
+  const [canCreateProduct, setCanCreateProduct] = useState(false);
+  const [roleLoading, setRoleLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [formData, setFormData] = useState({
     name: '',
@@ -20,7 +22,28 @@ const Products = () => {
 
   useEffect(() => {
     loadProducts();
+    checkUserRoles();
   }, []);
+
+  useEffect(() => {
+    if (!roleLoading && !canCreateProduct && showForm) {
+      setShowForm(false);
+    }
+  }, [roleLoading, canCreateProduct, showForm]);
+
+  const checkUserRoles = async () => {
+    try {
+      const authResponse = await authAPI.getCurrentUser();
+      const userData = authResponse.data;
+      const roles = userData.roles || [];
+      setCanCreateProduct(!roles.includes('EMPLOYEE'));
+    } catch (error) {
+      console.error('Error checking user roles:', error);
+      setCanCreateProduct(false);
+    } finally {
+      setRoleLoading(false);
+    }
+  };
 
   const loadProducts = async () => {
     try {
@@ -45,6 +68,10 @@ const Products = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!canCreateProduct) {
+      setError('You do not have permission to create products.');
+      return;
+    }
     try {
       const productData = {
         ...formData,
@@ -100,15 +127,17 @@ const Products = () => {
               aria-label="Search products"
             />
           </div>
-          <button onClick={() => setShowForm(!showForm)} className="btn-primary">
-            {showForm ? <><FiX className="btn-icon" /> Cancel</> : <><FiPlus className="btn-icon" /> Add Product</>}
-          </button>
+          {!roleLoading && canCreateProduct && (
+            <button onClick={() => setShowForm(!showForm)} className="btn-primary">
+              {showForm ? <><FiX className="btn-icon" /> Cancel</> : <><FiPlus className="btn-icon" /> Add Product</>}
+            </button>
+          )}
         </div>
       </div>
 
       {error && <div className="error-message">{error}</div>}
 
-      {showForm && (
+      {showForm && canCreateProduct && (
         <div className="product-form-card">
           <h3>Create New Product</h3>
           <form onSubmit={handleSubmit}>

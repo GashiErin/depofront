@@ -66,7 +66,7 @@ const ProductManagement = () => {
     <div className="product-management">
       <div className="management-header">
         <h2>Product Management</h2>
-        <button onClick={() => setShowForm(true)} className="btn-primary">
+        <button onClick={() => setShowForm(true)} className="btn btn-primary">
           Add New Product
         </button>
       </div>
@@ -128,7 +128,7 @@ const ProductManagement = () => {
                 </select>
               </div>
               <div className="form-actions">
-                <button type="submit" className="btn-primary">
+                <button type="submit" className="btn btn-primary">
                   Create
                 </button>
                 <button
@@ -137,7 +137,7 @@ const ProductManagement = () => {
                     setShowForm(false);
                     setFormData({ name: '', unitPrice: '', supplierId: '', categoryId: '' });
                   }}
-                  className="btn-secondary"
+                  className="btn btn-secondary"
                 >
                   Cancel
                 </button>
@@ -148,7 +148,7 @@ const ProductManagement = () => {
       )}
 
       <div className="table-container">
-        <table className="data-table">
+        <table className="data-table table table-sm">
           <thead>
             <tr>
               <th>ID</th>

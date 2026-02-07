@@ -87,7 +87,7 @@ const SupplierManagement = () => {
     <div className="supplier-management">
       <div className="management-header">
         <h2>Supplier Management</h2>
-        <button onClick={() => setShowForm(true)} className="btn-primary">
+        <button onClick={() => setShowForm(true)} className="btn btn-primary">
           Add New Supplier
         </button>
       </div>
@@ -125,10 +125,10 @@ const SupplierManagement = () => {
                 />
               </div>
               <div className="form-actions">
-                <button type="submit" className="btn-primary">
+                <button type="submit" className="btn btn-primary">
                   {editingSupplier ? 'Update' : 'Create'}
                 </button>
-                <button type="button" onClick={handleCancel} className="btn-secondary">
+                <button type="button" onClick={handleCancel} className="btn btn-secondary">
                   Cancel
                 </button>
               </div>
@@ -138,7 +138,7 @@ const SupplierManagement = () => {
       )}
 
       <div className="table-container">
-        <table className="data-table">
+        <table className="data-table table table-sm">
           <thead>
             <tr>
               <th>ID</th>
@@ -165,13 +165,13 @@ const SupplierManagement = () => {
                   <td>
                     <button
                       onClick={() => handleEdit(supplier)}
-                      className="btn-edit"
+                      className="btn btn-edit"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(supplier.id)}
-                      className="btn-delete"
+                      className="btn btn-delete"
                     >
                       Delete
                     </button>

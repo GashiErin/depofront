@@ -34,7 +34,7 @@ const Dashboard = () => {
       if (roles.includes('ADMIN')) {
         setIsAdmin(true);
       }
-      if (roles.includes('TRANSPORT') || roles.includes('ADMIN')) {
+      if (roles.includes('TRANSPORT') && !roles.includes('ADMIN')) {
         setHasTransportRole(true);
       }
     } catch (error) {
